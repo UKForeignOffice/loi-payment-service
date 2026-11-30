@@ -5,3 +5,5 @@ LICENSE
 README.md
 logs
 SmartPaySkin
+node_modules
+dist

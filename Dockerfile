@@ -1,11 +1,11 @@
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /opt/app
 COPY package*.json ./
 RUN npm ci
 COPY . ./
 RUN npm run build
 
-FROM node:24-alpine AS run
+FROM node:26-alpine AS run
 WORKDIR /opt/app
 COPY package*.json ./
 RUN npm ci --only=production
