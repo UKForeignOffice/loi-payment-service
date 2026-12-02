@@ -1,12 +1,12 @@
 #!/usr/bin/env sh
 NODE_MAJOR=$(node --version 2>/dev/null | sed -n 's/^v\([0-9][0-9]*\)\..*$/\1/p')
 
-if [ "$NODE_MAJOR" != "24" ]; then
+if [ "$NODE_MAJOR" != "26" ]; then
   NVM_SH="${NVM_DIR:-$HOME/.nvm}/nvm.sh"
   if [ -s "$NVM_SH" ]; then
     . "$NVM_SH" >/dev/null
     if [ "$?" -eq 0 ]; then
-      if nvm use --silent 24 >/dev/null; then
+      if nvm use --silent >/dev/null; then
         PATH="$NVM_BIN:$PATH"
         export PATH
         hash -r 2>/dev/null || true
@@ -16,8 +16,8 @@ if [ "$NODE_MAJOR" != "24" ]; then
   NODE_MAJOR=$(node --version 2>/dev/null | sed -n 's/^v\([0-9][0-9]*\)\..*$/\1/p')
 fi
 
-if [ "$NODE_MAJOR" != "24" ]; then
-  echo "❌ Commit rejected: Node.js 24 could not be activated (found ${NODE_MAJOR:-no usable Node.js}). Install Node.js 24 through NVM or make it available to SourceTree." >&2
+if [ "$NODE_MAJOR" != "26" ]; then
+  echo "❌ Commit rejected: Node.js 26 could not be activated (found ${NODE_MAJOR:-no usable Node.js}). Run nvm install to install Node.js 26.13.1 from .nvmrc or make it available to SourceTree." >&2
   exit 1
 fi
 

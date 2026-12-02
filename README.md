@@ -2,6 +2,18 @@
 
 Please refer to https://github.com/UKForeignOffice/loi-application-service for setup instructions
 
+## Node.js
+
+Use Node.js **26.13.1**, pinned in `.nvmrc` and used by CI:
+
+```sh
+nvm install
+nvm use
+npm ci --no-audit --no-fund
+```
+
+Docker uses `node:26-alpine` and installs its own dependencies.
+
 ## About
 
 This repo complements the LOI Application Service by adding the ability to take payments provided by GOV.UK PAY
